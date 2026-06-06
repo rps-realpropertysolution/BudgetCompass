@@ -1,4 +1,3 @@
-import { createFileRoute } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { useStore } from '@/store/useStore';
 import { Sidebar } from '@/components/Sidebar';
@@ -11,10 +10,6 @@ import { Rateio } from '@/components/modulos/Rateio';
 import { Relatorios } from '@/components/modulos/Relatorios';
 import { Activity } from 'lucide-react';
 
-export const Route = createFileRoute('/')({
-  component: Index,
-});
-
 const ABA_TITULO = [
   'Empreendimento',
   'Equipes',
@@ -25,7 +20,7 @@ const ABA_TITULO = [
   'Relatórios',
 ];
 
-function Index() {
+export default function App() {
   const aba = useStore((s) => s.abaAtiva);
   const emp = useStore((s) => s.empreendimento);
   const cenario = useStore((s) => s.cenarioAtivo);
