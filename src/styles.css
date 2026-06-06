@@ -1,0 +1,326 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* RPS Brand */
+  --color-rps-navy: #201e5a;
+  --color-rps-blue: #0077b6;
+  --color-rps-cyan: #02b4d7;
+  --color-rps-sky: #97d8e8;
+  --color-rps-ice: #ccebf3;
+  --color-rps-light: #eaf6fb;
+  --color-rps-gold: #e4a82c;
+
+  --gradient-board: linear-gradient(135deg, #0d1550 0%, #0a5a8a 55%, #02b4d7 100%);
+  --gradient-sidebar: linear-gradient(180deg, #0d1550 0%, #201e5a 60%, #0a4578 100%);
+  --gradient-panel: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(234,246,251,0.88));
+  --gradient-kpi: linear-gradient(160deg, #ffffff 0%, #eaf6fb 100%);
+  --shadow-executive: 0 18px 50px -24px rgba(13, 21, 80, 0.45);
+  --shadow-kpi: 0 14px 35px -22px rgba(2, 180, 215, 0.55);
+  --shadow-panel: 0 10px 28px -18px rgba(13, 21, 80, 0.25);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: #eaf6fb;
+    color: #1a1a2e;
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Print styles for executive report */
+@media print {
+  @page { size: A4; margin: 0; }
+  .report-toolbar { display: none !important; }
+  .report-page {
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .report-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  body.printing-report > *:not(.report-overlay) { display: none !important; }
+  body.printing-report .report-overlay {
+    position: static !important;
+    background: white !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  body.printing-report { background: white !important; }
+
+  body.printing-consolidated > *:not(.consolidated-overlay) { display: none !important; }
+  body.printing-consolidated .consolidated-overlay {
+    position: static !important;
+    background: white !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  body.printing-consolidated .no-print { display: none !important; }
+  body.printing-consolidated { background: white !important; }
+}
+
+.report-page {
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  margin: 16px auto;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ============================================================
+   RPS Executive Visual Layer
+   ============================================================ */
+
+.bg-board-gradient { background: var(--gradient-board); }
+.bg-sidebar-gradient { background: var(--gradient-sidebar); }
+.bg-panel-gradient { background: var(--gradient-panel); }
+.bg-kpi-gradient { background: var(--gradient-kpi); }
+.shadow-executive { box-shadow: var(--shadow-executive); }
+.shadow-kpi { box-shadow: var(--shadow-kpi); }
+.shadow-panel { box-shadow: var(--shadow-panel); }
+
+.executive-grid {
+  background-color: #eaf6fb;
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(2, 180, 215, 0.10) 0%, transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(32, 30, 90, 0.08) 0%, transparent 50%),
+    linear-gradient(rgba(32, 30, 90, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(32, 30, 90, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, 34px 34px, 34px 34px;
+}
+
+.glass-panel {
+  background: var(--gradient-panel);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+@keyframes rps-float-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.float-in { animation: rps-float-in 0.5s ease-out both; }
+
+@keyframes rps-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(2, 180, 215, 0.0); }
+  50%      { box-shadow: 0 0 0 6px rgba(2, 180, 215, 0.25); }
+}
+.glow-cyan { animation: rps-glow 2.4s ease-in-out infinite; }
+
+/* Auto-uplift cards already painted as white rounded panels inside the app shell.
+   Adds the executive panel look without rewriting every module. */
+main section.rounded-xl.border-slate-200.bg-white,
+main section.rounded-xl.border.bg-white,
+main div.rounded-xl.border.border-slate-200.bg-white {
+  background: var(--gradient-panel) !important;
+  border-color: rgba(151, 216, 232, 0.55) !important;
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(10px);
+}
+
+main section.rounded-xl > h2,
+main section.rounded-xl > h3 {
+  position: relative;
+  padding-left: 12px;
+}
+main section.rounded-xl > h2::before,
+main section.rounded-xl > h3::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 6px; bottom: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #02b4d7, #0077b6);
+}
+
+/* Tables inside panels — executive table styling */
+main table thead {
+  background: linear-gradient(180deg, #201e5a, #0d1550) !important;
+}
+main table thead th {
+  color: #ccebf3 !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+main table tbody tr:hover {
+  background: rgba(2, 180, 215, 0.06);
+}
+
+/* Primary "navy" buttons */
+main button.bg-\[\#201e5a\],
+main button.bg-\[\#0077b6\] {
+  background-image: linear-gradient(135deg, #0077b6, #02b4d7) !important;
+  box-shadow: var(--shadow-kpi);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+main button.bg-\[\#201e5a\]:hover,
+main button.bg-\[\#0077b6\]:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+/* Inputs — refined focus */
+main input[type="text"],
+main input[type="number"],
+main input[type="date"],
+main input[type="email"],
+main select,
+main textarea {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(151, 216, 232, 0.7) !important;
+  transition: box-shadow 120ms ease, border-color 120ms ease;
+}
+main input:focus,
+main select:focus,
+main textarea:focus {
+  border-color: #02b4d7 !important;
+  box-shadow: 0 0 0 3px rgba(2, 180, 215, 0.18) !important;
+  outline: none;
+}
+
+/* Scrollbar — subtle navy */
+main *::-webkit-scrollbar { height: 10px; width: 10px; }
+main *::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0077b6, #02b4d7);
+  border-radius: 6px;
+}
+main *::-webkit-scrollbar-track { background: rgba(151, 216, 232, 0.2); }
